@@ -345,11 +345,11 @@ function stepMaterial(body) {
     list.append(el('button', {
       class: `mat ${cfg.material === m.id ? 'is-active' : ''}`,
       onclick: () => { cfg.material = m.id; cfg.finish = m.defaultFinish; update(); renderStep(); },
-    }, `<span class="mi ${esc(m.id)}"></span><span><b>${esc(m.label)}${flag(m.confirmed)}</b><small>${esc(desc)}</small></span>`));
+    }, `<span class="mi ${esc(m.id)}">${m.image ? `<img src="${esc(m.image)}" alt="">` : ''}</span><span><b>${esc(m.label)}${flag(m.confirmed)}</b><small>${esc(desc)}</small></span>`));
   });
   (product.materialsOnRequest || []).forEach((m) => {
     list.append(el('button', { class: 'mat off', onclick: () => toast(product.materialsOnRequestNote || 'Sur demande : précisez-le dans votre demande de devis.') },
-      `<span class="mi other"></span><span><b>${esc(m.label)}</b><small>${esc(m.desc || '')}</small></span><span class="req">Sur demande</span>`));
+      `<span class="mi other">${m.image ? `<img src="${esc(m.image)}" alt="">` : ''}</span><span><b>${esc(m.label)}</b><small>${esc(m.desc || '')}</small></span><span class="req">Sur demande</span>`));
   });
   g.append(list);
   body.append(g);
@@ -654,7 +654,7 @@ function stepMethod(body) {
     grid.append(el('button', {
       class: `mcard ${cfg.method === m.id ? 'is-active' : ''}`, disabled: !ok, title: ok ? '' : 'Non compatible avec la matière choisie',
       onclick: () => setMethod(m.id),
-    }, `${METHOD_ICON[m.id] || METHOD_ICON.uv}<span>${esc(m.label)}</span>`));
+    }, `${m.image ? `<img src="${esc(m.image)}" alt="">` : (METHOD_ICON[m.id] || METHOD_ICON.uv)}<span>${esc(m.label)}</span>`));
   });
   body.append(grid);
 

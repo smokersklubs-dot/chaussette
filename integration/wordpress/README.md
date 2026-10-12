@@ -33,6 +33,14 @@ Minimum de commande = le plus grand de : MOQ du produit (sinon 1er palier), MOQ 
 Chaque modèle (Dupliquer / Nouveau produit) a ses propres paliers et prix. La simulation de l'onglet
 *Prix & quantités* utilise le même calcul que le configurateur et le panier (aucun écart possible).
 
+## Back-office visuel (1.5.0)
+
+Menu **Configurateur → Produits** : produits en cartes avec vignette. Dans chaque produit, les onglets sont en cartes :
+variantes et matières avec photo (clic sur la case image = médiathèque), finitions avec aperçu en bille et curseurs,
+nuancier en pastilles, techniques de marquage avec photo ou icône, interrupteur « au nombre de couleurs » et cases
+matières / zones, zones d'impression avec schéma du tour de la bouteille, paliers de prix en cases (étoile = « Le plus
+choisi ») et simulation du prix client en cartes. Les photos de techniques et de matières s'affichent aussi dans le configurateur.
+
 ## Installer / mettre à jour l'extension
 
 1. `python3 tools/build_wp_plugin.py` → `dist/sklubs-configurator.zip`.

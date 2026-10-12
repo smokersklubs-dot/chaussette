@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SKLUBS Configurateur
  * Description: Back-office des configurateurs 3D SKLUBS : produits, variantes, matières, couleurs, techniques de marquage, prix par paliers, catégories. Reçoit aussi les projets envoyés par les clients.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Requires PHP: 7.4
  * Author: SKLUBS
  *
@@ -12,7 +12,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('SKLUBS_CFG_VERSION', '1.4.0');
+define('SKLUBS_CFG_VERSION', '1.5.0');
 define('SKLUBS_CFG_DIR', __DIR__);
 define('SKLUBS_CFG_URL', plugin_dir_url(__FILE__));
 const SKLUBS_CFG_NS = 'sklubs/v1';
@@ -207,7 +207,7 @@ add_action('rest_api_init', function () {
         foreach (get_posts(['post_type' => 'sklubs_product', 'post_status' => ['publish', 'draft'], 'numberposts' => -1]) as $post) {
             $p = sklubs_cfg_data($post) ?: [];
             $out[] = ['id' => $post->post_name, 'name' => $p['name'] ?? $post->post_title, 'category' => $p['category'] ?? '', 'status' => $post->post_status,
-                      'variants' => count($p['sizes'] ?? []), 'modified' => get_post_modified_time('c', true, $post)];
+                      'variants' => count($p['sizes'] ?? []), 'thumbnail' => (string) ($p['card']['thumbnail'] ?? ''), 'modified' => get_post_modified_time('c', true, $post)];
         }
         return $out;
     }]);
@@ -423,6 +423,7 @@ add_action('admin_enqueue_scripts', function ($hook) {
     wp_localize_script('sklubs-admin', 'SKLUBS_ADMIN', [
         'root' => esc_url_raw(rest_url(SKLUBS_CFG_NS . '/')), 'nonce' => wp_create_nonce('wp_rest'),
         'configuratorUrl' => (string) sklubs_cfg_app_url(),
+        'siteUrl' => SKLUBS_CFG_URL . 'site/', // base des chemins d'images relatifs (vignettes du dépôt)
         'pricingUrl' => SKLUBS_CFG_URL . 'site/js/pricing.js?v=' . SKLUBS_CFG_VERSION, // moteur de prix du configurateur (simulation)
         'template' => json_decode((string) @file_get_contents(SKLUBS_CFG_DIR . '/site/admin/template.json'), true),
     ]);
